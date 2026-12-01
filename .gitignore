@@ -1,0 +1,48 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Node
+node_modules/
+coverage/
+dist/
+*.log
+# Flutter and Android
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+# Local stores and bulk data
+.local-db/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.parquet
+/data/*
+!/data/README.md
+!/data/manifests/
+/data/manifests/*
+!/data/manifests/README.md
+# Editors
+.idea/
+.vscode/
+.DS_Store
+__pycache__/
+.venv/

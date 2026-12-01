@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a focused application or catalogue improvement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Observable acceptance criteria
+    validations:
+      required: true
