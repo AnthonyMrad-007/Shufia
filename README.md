@@ -30,6 +30,10 @@ Repository foundation only. The Flutter application, Express API, catalogue work
 
 No production deployment, database import, external collection or scheduling is enabled by this scaffold.
 
+## Design and team review
+
+The [v0.3 design sprint and meeting pack](docs/planning/README.md) records approved scope, deferred A–G decisions, proposed architecture, a conceptual ownership model and meeting preparation. It is a review pack, not implemented functionality or final scientific/privacy approval.
+
 ## Team workflow
 
 Use short-lived branches such as `feat/barcode-lookup`, `fix/nutrition-units` and `docs/api-contract`. Open pull requests into `main`; have another team member review before merging. Branch protection is recommended but has not been enabled.
