@@ -1,7 +1,7 @@
 # AM responses to the v0.3 decision worksheet
 
 Source: Anthony's answers in the Shufia planning conversation, 3–4 December 2026.
-Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–F have AM responses; Group G are unanswered in this response record.
+Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. All 32 worksheet items A1–G4 now have AM responses. This records dispositions, including explicit research/implementation holds; it does not mean every detail is resolved.
 
 ## A1 Assessment objective
 AM wants a more accurate, relevant and intelligent evidence-based product assessment, considering ingredient-related concerns and food nutrition (for example sugar and fat), with allergy concerns addressed through personal compatibility. The comparison with Yuka expresses a product ambition, not a verified description of Yuka or evidence that Shufia performs better.
@@ -28,7 +28,7 @@ AM accepts preserving original/corrected input versions and provenance. An asses
 AM accepts that a higher general score cannot justify calling a product better for the user when personal restrictions conflict or compatibility is uncertain. Explain the general score separately and preserve prominent conflicts/uncertainty; do not claim personal suitability.
 
 ## Sprint implications
-Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Group G.
+Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record supports bounded sprint planning from accepted decisions; unresolved methodology remains a dependency.
 
 ## Group B — capture and processing
 
@@ -58,7 +58,7 @@ Free a pending-photo slot after confirmed server acceptance. The 24-hour expiry 
 Block a third pending photo with options to discard or upload existing ones. Select at most two products per photo. Request a retake when unreadable. Preserve pending work across restart, subject to expiry. Cancellation must not erase completed results. Detailed cancellation behavior for already-accepted server jobs remains to specify.
 
 ## Remaining questions
-Group G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
+B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
 
 ## Group C — guests, accounts and merging
 
@@ -79,7 +79,7 @@ Use protected device-held guest credentials, not a guessable guest ID. Require p
 ### C5 Linking and concurrent edits
 Link consumer sign-in methods only after proof of ownership; never merge accounts solely because email addresses match. Staff identities and privileges remain independent. Detect conflicting profile revisions across devices instead of silently overwriting allergy declarations.
 
-Remaining: Group G; numerical guest quotas, retention and implementation details not specified above remain open.
+Open details: numerical guest quotas, retention and implementation details not specified above remain open.
 
 ## Group D — comparisons, history, reviews and chatbot
 
@@ -100,7 +100,7 @@ Scanning, purchasing, trying and reviewing are separate actions. Purchase is not
 ### D5 Chatbot scope and operation
 Registered users only; read-only responses grounded in cited sources. Retrieve relevant profile, scans, ratings and purchase history with clear disclosure and controls. Ask Shufia includes the current product or two-product comparison; additional context is explicitly selected. Apply a configurable rolling allowance. Exact limits, window and accounting units remain dependent on measured costs. Preserve partial interrupted responses, visibly incomplete, and avoid duplicate quota charges for retries of the same logical request. Exact accounting/refund semantics remain to specify. This does not authorize external disclosure of personal data or select an AI provider; source rights and privacy controls still apply.
 
-Remaining: Group G. Continue to identify unresolved implementation and research details explicitly rather than inventing values.
+Open details: Continue to identify unresolved implementation and research details explicitly rather than inventing values.
 
 ## Group E — notifications
 
@@ -118,10 +118,10 @@ Independent pending-photo and purchase-reminder switches plus a master notificat
 ### Engagement extension
 AM authorizes design work on an evidence-informed return-use system. See notification-engagement-proposal-v0.3.md. AM subsequently accepted the engagement proposal on 4 December 2026: its additional toggle, useful-event triggers, initial frequency limits, suppression rules and evaluation direction are accepted by AM. This is not assumed NK/CS agreement or approval of unselected providers, exact experiment sizing or new privacy data flows. No notifications or scheduled campaigns have been implemented/enabled by these documents.
 
-Remaining: Group G and explicitly unresolved methodology/engineering/research details.
+Open details: explicitly unresolved methodology/engineering/research details.
 
 ## Engagement proposal acceptance
-AM explicitly accepted notification-engagement-proposal-v0.3.md on 4 December 2026. Initial delivery defaults are testable product choices, not proven optimal settings. Implementation, privacy/measurement review and team alignment remain outstanding; no campaign has been enabled. Group G remain unanswered.
+AM explicitly accepted notification-engagement-proposal-v0.3.md on 4 December 2026. Initial delivery defaults are testable product choices, not proven optimal settings. Implementation, privacy/measurement review and team alignment remain outstanding; no campaign has been enabled. All groups now have AM responses; see G1–G4 below.
 
 ## Group F — staff, analytics and live progress
 
@@ -136,4 +136,25 @@ Track aggregate active users, scan successes/misses, product completeness, compa
 ### F3 Transport and job state
 Show processing stages for uploaded labels and stream chatbot replies. Ordinary barcode lookup uses normal request/response. Server-side durable job state is authoritative; reconnect resumes status without duplicate work. Support cancellation where feasible and clearly label partial replies. HTTP plus server-sent events is the accepted initial direction; add WebSockets only if demonstrated requirements justify a recorded change. Exact event/replay/authentication contracts and cancellation effects remain implementation work consistent with B/D.
 
-Remaining: G1–G4 and explicitly unresolved research, engineering and operational details.
+Open details: explicitly unresolved research, engineering and operational items; see the final handoff.
+
+## Group G — launch scope, evaluation and authority
+
+Confirmed by AM on 4 December 2026: accept G1–G4 suggestions below. This records AM's approval, not presumed NK/CS agreement or completed legal/scientific review.
+
+### G1 Launch and privacy
+Target Lebanon first; defer other countries. Adopt 18+ as the initial proposed launch eligibility, conditional on legal review. Personal-data retention, consent, hosting and external AI transfers remain pre-release review items. Development can use synthetic profiles meanwhile. This is not a legal conclusion, approval of real sensitive-profile processing, or a guarantee that age restrictions alone establish compliance.
+
+### G2 Scope and languages
+Packaged food and non-medical cosmetics/personal care are in scope. Supplements and medicines are excluded; uncertain medical/borderline categories require review rather than forced classification. English UI is accepted. English/Arabic/French label reading are capability targets requiring separate accuracy tests, not already verified capabilities. Select a verified Lebanese test set across categories; do not promise complete local coverage. Catalogue scale does not establish reviewed or independently local records.
+
+### G3 Community, evaluation and budgets
+Start with registered users' structured ratings. Defer public free-text reviews and reputation features until moderation is designed. Evaluate OCR, barcode coverage, recommendations against a baseline and chatbot grounding. Set numerical acceptance targets and spending limits after initial measurements. No paid commitments without an approved budget. Exact rating criteria, review visibility, moderation and measurement details remain to specify; deferring public text does not automatically approve public structured-review display.
+
+### G4 Authority, supersession and stack
+Keep a versioned decision register distinguishing AM's accepted choices, explicit team agreement, proposals and research holds. Link superseded decisions. Use the accepted stack and check each dependency's license. NK/N9o-Codes may plan work from settled decisions; unresolved scoring/privacy details remain explicit dependencies. Prior planning snapshots preserve historical status; this AM response record updates AM's dispositions without claiming NK/CS approval or silently rewriting source documents.
+
+## Completion and handoff
+All 32 IDs have AM responses: A1–A6, B1–B6, C1–C5, D1–D5, E1–E3, F1–F3, G1–G4. The engagement extension is separately accepted by AM. A1's exact scoring method and the operational/research values explicitly deferred throughout remain open.
+
+See [sprint handoff](am-sprint-handoff-v0.3.md) for planning boundaries and next outputs. No production deployment, new upstream collection, staff provisioning or paid commitment is authorized by this documentation update.
