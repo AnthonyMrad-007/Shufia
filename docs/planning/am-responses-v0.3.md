@@ -1,7 +1,7 @@
 # AM responses to the v0.3 decision worksheet
 
 Source: Anthony's answers in the Shufia planning conversation, 3–4 December 2026.
-Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–E have AM responses; Groups F–G are unanswered in this response record.
+Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–F have AM responses; Group G are unanswered in this response record.
 
 ## A1 Assessment objective
 AM wants a more accurate, relevant and intelligent evidence-based product assessment, considering ingredient-related concerns and food nutrition (for example sugar and fat), with allergy concerns addressed through personal compatibility. The comparison with Yuka expresses a product ambition, not a verified description of Yuka or evidence that Shufia performs better.
@@ -28,7 +28,7 @@ AM accepts preserving original/corrected input versions and provenance. An asses
 AM accepts that a higher general score cannot justify calling a product better for the user when personal restrictions conflict or compatibility is uncertain. Explain the general score separately and preserve prominent conflicts/uncertainty; do not claim personal suitability.
 
 ## Sprint implications
-Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups F–G.
+Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Group G.
 
 ## Group B — capture and processing
 
@@ -58,7 +58,7 @@ Free a pending-photo slot after confirmed server acceptance. The 24-hour expiry 
 Block a third pending photo with options to discard or upload existing ones. Select at most two products per photo. Request a retake when unreadable. Preserve pending work across restart, subject to expiry. Cancellation must not erase completed results. Detailed cancellation behavior for already-accepted server jobs remains to specify.
 
 ## Remaining questions
-Groups F–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
+Group G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
 
 ## Group C — guests, accounts and merging
 
@@ -79,7 +79,7 @@ Use protected device-held guest credentials, not a guessable guest ID. Require p
 ### C5 Linking and concurrent edits
 Link consumer sign-in methods only after proof of ownership; never merge accounts solely because email addresses match. Staff identities and privileges remain independent. Detect conflicting profile revisions across devices instead of silently overwriting allergy declarations.
 
-Remaining: Groups F–G; numerical guest quotas, retention and implementation details not specified above remain open.
+Remaining: Group G; numerical guest quotas, retention and implementation details not specified above remain open.
 
 ## Group D — comparisons, history, reviews and chatbot
 
@@ -100,7 +100,7 @@ Scanning, purchasing, trying and reviewing are separate actions. Purchase is not
 ### D5 Chatbot scope and operation
 Registered users only; read-only responses grounded in cited sources. Retrieve relevant profile, scans, ratings and purchase history with clear disclosure and controls. Ask Shufia includes the current product or two-product comparison; additional context is explicitly selected. Apply a configurable rolling allowance. Exact limits, window and accounting units remain dependent on measured costs. Preserve partial interrupted responses, visibly incomplete, and avoid duplicate quota charges for retries of the same logical request. Exact accounting/refund semantics remain to specify. This does not authorize external disclosure of personal data or select an AI provider; source rights and privacy controls still apply.
 
-Remaining: Groups F–G. Continue to identify unresolved implementation and research details explicitly rather than inventing values.
+Remaining: Group G. Continue to identify unresolved implementation and research details explicitly rather than inventing values.
 
 ## Group E — notifications
 
@@ -118,7 +118,22 @@ Independent pending-photo and purchase-reminder switches plus a master notificat
 ### Engagement extension
 AM authorizes design work on an evidence-informed return-use system. See notification-engagement-proposal-v0.3.md. AM subsequently accepted the engagement proposal on 4 December 2026: its additional toggle, useful-event triggers, initial frequency limits, suppression rules and evaluation direction are accepted by AM. This is not assumed NK/CS agreement or approval of unselected providers, exact experiment sizing or new privacy data flows. No notifications or scheduled campaigns have been implemented/enabled by these documents.
 
-Remaining: Groups F–G and explicitly unresolved methodology/engineering/research details.
+Remaining: Group G and explicitly unresolved methodology/engineering/research details.
 
 ## Engagement proposal acceptance
-AM explicitly accepted notification-engagement-proposal-v0.3.md on 4 December 2026. Initial delivery defaults are testable product choices, not proven optimal settings. Implementation, privacy/measurement review and team alignment remain outstanding; no campaign has been enabled. Groups F–G remain unanswered.
+AM explicitly accepted notification-engagement-proposal-v0.3.md on 4 December 2026. Initial delivery defaults are testable product choices, not proven optimal settings. Implementation, privacy/measurement review and team alignment remain outstanding; no campaign has been enabled. Group G remain unanswered.
+
+## Group F — staff, analytics and live progress
+
+Confirmed by AM on 4 December 2026: accept F1–F3 suggestions below. NK/CS agreement is not assumed.
+
+### F1 Staff and publication
+Designated staff administrators invite staff and grant/revoke separate permission families. Require staff 2FA and recovery codes. Editors submit changes; a different authorized reviewer approves publication. Evidence approval has its own permission. Audit access changes and publication decisions. Initial administrator identities, bootstrap procedure, recovery-code lifecycle and lost-2FA recovery remain to specify; no administrator is assigned by this answer.
+
+### F2 Aggregate analytics
+Track aggregate active users, scan successes/misses, product completeness, comparisons and feature use. Acquisition source and broad location are optional; no precise GPS by default. Suppress small geographic groups. Name these Shufia usage metrics, not market share. Exact metric definitions, location granularity, suppression threshold and retention remain to define. This does not approve a telemetry vendor or claim anonymous aggregates cannot be reidentified.
+
+### F3 Transport and job state
+Show processing stages for uploaded labels and stream chatbot replies. Ordinary barcode lookup uses normal request/response. Server-side durable job state is authoritative; reconnect resumes status without duplicate work. Support cancellation where feasible and clearly label partial replies. HTTP plus server-sent events is the accepted initial direction; add WebSockets only if demonstrated requirements justify a recorded change. Exact event/replay/authentication contracts and cancellation effects remain implementation work consistent with B/D.
+
+Remaining: G1–G4 and explicitly unresolved research, engineering and operational details.
