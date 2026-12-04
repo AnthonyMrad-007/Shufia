@@ -1,6 +1,6 @@
 # Notification engagement proposal
 
-Prepared 4 December 2026 following AM's request. Status: proposed design; AM accepted the underlying E1–E3 service reminders, not every new default below. No runtime system or campaign has been created.
+Prepared 4 December 2026 following AM's request. Status: accepted by AM on 4 December 2026, including the proposed engagement triggers, controls and initial delivery policy. NK/CS agreement is not assumed; implementation and privacy/measurement checks remain outstanding. AM had previously accepted E1–E3 service reminders. No runtime system or campaign has been created.
 
 ## Objective and evidence
 
@@ -35,7 +35,7 @@ Examples are copy proposals, not actual product/update claims. Public notificati
 - Do not send catch-up bursts after reconnect or quiet hours. Expire stale messages.
 - Offer snooze, fewer messages and category opt-out; never punish opting out.
 
-These rules need team approval and collision/timezone/multi-device tests. User-selected shopping reminders count toward the engagement cap.
+AM accepted these initial rules; team alignment and collision/timezone/multi-device tests remain outstanding. User-selected shopping reminders count toward the engagement cap.
 
 ## Trigger and delivery contract
 
@@ -57,4 +57,4 @@ Avoid guilt, fake urgency, fear about health, fabricated social proof, streak-lo
 
 ## Next implementation deliverables
 
-A trigger/state table; scheduling/deduplication design; preference UI; reviewed copy catalogue; minimal measurement plan; permission, timezone, DST, expiry, logout and duplicate-delivery tests. New features/caps remain proposed until approved by AM/team.
+A trigger/state table; scheduling/deduplication design; preference UI; reviewed copy catalogue; minimal measurement plan; permission, timezone, DST, expiry, logout and duplicate-delivery tests. AM accepted the features and initial caps in this document. Subsequent changes need a recorded decision; research claims, exact experiment sizing and implementation verification remain evidence-dependent.
