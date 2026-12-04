@@ -4,6 +4,10 @@ Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS
 
 Prepared from NK's design discussions for a joint review with partners AM and CS. Meeting date/time and participant availability are not set.
 
+## AM responses updated 4 December 2026
+
+Anthony has now answered all 32 A1–G4 items. Read [AM responses](am-responses-v0.3.md), the [sprint handoff for NK](am-sprint-handoff-v0.3.md) and the [accepted engagement notification design](notification-engagement-proposal-v0.3.md) before using the original deferred statuses below. These record AM's decisions, not presumed NK/CS agreement. Scientific/privacy review and explicitly open details remain dependencies. The historical source snapshots are unchanged.
+
 ## Read in this order
 1. [Approved baseline and status rules](approved-baseline-v0.3.md)
 2. [Full meeting preparation agenda](team-meeting-agenda-v0.3.md)
