@@ -1,7 +1,7 @@
 # AM responses to the v0.3 decision worksheet
 
 Source: Anthony's answers in the Shufia planning conversation, 3–4 December 2026.
-Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–D have AM responses; Groups E–G are unanswered in this response record.
+Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–E have AM responses; Groups F–G are unanswered in this response record.
 
 ## A1 Assessment objective
 AM wants a more accurate, relevant and intelligent evidence-based product assessment, considering ingredient-related concerns and food nutrition (for example sugar and fat), with allergy concerns addressed through personal compatibility. The comparison with Yuka expresses a product ambition, not a verified description of Yuka or evidence that Shufia performs better.
@@ -28,7 +28,7 @@ AM accepts preserving original/corrected input versions and provenance. An asses
 AM accepts that a higher general score cannot justify calling a product better for the user when personal restrictions conflict or compatibility is uncertain. Explain the general score separately and preserve prominent conflicts/uncertainty; do not claim personal suitability.
 
 ## Sprint implications
-Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups E–G.
+Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups F–G.
 
 ## Group B — capture and processing
 
@@ -58,7 +58,7 @@ Free a pending-photo slot after confirmed server acceptance. The 24-hour expiry 
 Block a third pending photo with options to discard or upload existing ones. Select at most two products per photo. Request a retake when unreadable. Preserve pending work across restart, subject to expiry. Cancellation must not erase completed results. Detailed cancellation behavior for already-accepted server jobs remains to specify.
 
 ## Remaining questions
-Groups E–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
+Groups F–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
 
 ## Group C — guests, accounts and merging
 
@@ -79,7 +79,7 @@ Use protected device-held guest credentials, not a guessable guest ID. Require p
 ### C5 Linking and concurrent edits
 Link consumer sign-in methods only after proof of ownership; never merge accounts solely because email addresses match. Staff identities and privileges remain independent. Detect conflicting profile revisions across devices instead of silently overwriting allergy declarations.
 
-Remaining: Groups E–G; numerical guest quotas, retention and implementation details not specified above remain open.
+Remaining: Groups F–G; numerical guest quotas, retention and implementation details not specified above remain open.
 
 ## Group D — comparisons, history, reviews and chatbot
 
@@ -100,4 +100,22 @@ Scanning, purchasing, trying and reviewing are separate actions. Purchase is not
 ### D5 Chatbot scope and operation
 Registered users only; read-only responses grounded in cited sources. Retrieve relevant profile, scans, ratings and purchase history with clear disclosure and controls. Ask Shufia includes the current product or two-product comparison; additional context is explicitly selected. Apply a configurable rolling allowance. Exact limits, window and accounting units remain dependent on measured costs. Preserve partial interrupted responses, visibly incomplete, and avoid duplicate quota charges for retries of the same logical request. Exact accounting/refund semantics remain to specify. This does not authorize external disclosure of personal data or select an AI provider; source rights and privacy controls still apply.
 
-Remaining: Groups E–G. Continue to identify unresolved implementation and research details explicitly rather than inventing values.
+Remaining: Groups F–G. Continue to identify unresolved implementation and research details explicitly rather than inventing values.
+
+## Group E — notifications
+
+Confirmed by AM on 4 December 2026: accept E1–E3 suggestions, and request an evidence-informed engagement notification system that encourages useful return visits.
+
+### E1 Pending photos
+Queue-level reminders at 18:00 and 21:00 device-local time, only while unexpired photos await upload and notification permission is granted. Suppress after upload/discard/expiry. Denied notification permission leaves the queue available in-app and does not block scanning. This is not a reminder for ordinary barcode scans.
+
+### E2 Purchase follow-up
+For a successfully viewed product with an unanswered purchase question, send one reminder the next day at 18:00 local time. Group multiple products into one notification. Repeated scans do not create duplicates. Suppress after an answer or explicit dismissal. Reminder dismissal is not evidence that a purchase occurred or did not occur. Exact suppression identity over future formulations/repeated purchase opportunities remains to specify.
+
+### E3 Controls and previews
+Independent pending-photo and purchase-reminder switches plus a master notification switch. Turning reminders off does not delete records or alter expiry. Lock-screen previews omit product names and health details by default.
+
+### Engagement extension
+AM authorizes design work on an evidence-informed return-use system. See notification-engagement-proposal-v0.3.md. The additional engagement toggle, triggers, frequency caps, experiments and budgets there are proposals for review, not silently approved E1–E3 changes. No notifications or scheduled campaigns have been implemented/enabled by these documents.
+
+Remaining: Groups F–G and explicitly unresolved methodology/engineering/research details.
