@@ -1,7 +1,7 @@
 # AM responses to the v0.3 decision worksheet
 
 Source: Anthony's answers in the Shufia planning conversation, 3–4 December 2026.
-Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–B have AM responses; Groups C–G are unanswered in this response record.
+Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–C have AM responses; Groups D–G are unanswered in this response record.
 
 ## A1 Assessment objective
 AM wants a more accurate, relevant and intelligent evidence-based product assessment, considering ingredient-related concerns and food nutrition (for example sugar and fat), with allergy concerns addressed through personal compatibility. The comparison with Yuka expresses a product ambition, not a verified description of Yuka or evidence that Shufia performs better.
@@ -28,7 +28,7 @@ AM accepts preserving original/corrected input versions and provenance. An asses
 AM accepts that a higher general score cannot justify calling a product better for the user when personal restrictions conflict or compatibility is uncertain. Explain the general score separately and preserve prominent conflicts/uncertainty; do not claim personal suitability.
 
 ## Sprint implications
-Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups C–G.
+Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups D–G.
 
 ## Group B — capture and processing
 
@@ -58,4 +58,25 @@ Free a pending-photo slot after confirmed server acceptance. The 24-hour expiry 
 Block a third pending photo with options to discard or upload existing ones. Select at most two products per photo. Request a retake when unreadable. Preserve pending work across restart, subject to expiry. Cancellation must not erase completed results. Detailed cancellation behavior for already-accepted server jobs remains to specify.
 
 ## Remaining questions
-Groups C–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
+Groups D–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
+
+## Group C — guests, accounts and merging
+
+Confirmed by AM on 4 December 2026: accept C1–C5 suggestions below. These are AM responses, not assumed NK/CS agreement.
+
+### C1 Guest capabilities
+Guests may browse, scan, declare preferences, retain synchronized history/purchases and receive recommendations. Registration is required for submitting ratings/reviews and using the chatbot. Guests receive the same declaration/unknown-state onboarding. Apply configurable abuse controls; numerical quotas remain undecided.
+
+### C2 Declaration conflicts
+Combine distinct allergy declarations additively; peanut plus milk means both. Normalize/deduplicate equivalent names. An explicit none-declared value versus a listed allergy requires explicit resolution. Unanswered must never silently clear an existing allergy.
+
+### C3 Import commitment and interruption
+Guest import is optional: preview and confirm it, resolve conflicts, then commit atomically. Interrupted work resumes without partial committed changes or duplicates. Once an allergy conflict is raised, the access gate remains until explicit resolution, consistent with the approved declare/remove/unanswered choices. Detailed staging and transaction boundaries are implementation work.
+
+### C4 Guest ownership and recovery
+Use protected device-held guest credentials, not a guessable guest ID. Require proof of both guest and account ownership for import. Warn that unregistered access may be lost after uninstall or device loss. Retire imported guest credentials after successful migration. Signing out must not expose the previous user's data. This does not approve a particular guest retention period or promise accountless recovery.
+
+### C5 Linking and concurrent edits
+Link consumer sign-in methods only after proof of ownership; never merge accounts solely because email addresses match. Staff identities and privileges remain independent. Detect conflicting profile revisions across devices instead of silently overwriting allergy declarations.
+
+Remaining: Groups D–G; numerical guest quotas, retention and implementation details not specified above remain open.
