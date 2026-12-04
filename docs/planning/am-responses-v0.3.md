@@ -116,6 +116,9 @@ For a successfully viewed product with an unanswered purchase question, send one
 Independent pending-photo and purchase-reminder switches plus a master notification switch. Turning reminders off does not delete records or alter expiry. Lock-screen previews omit product names and health details by default.
 
 ### Engagement extension
-AM authorizes design work on an evidence-informed return-use system. See notification-engagement-proposal-v0.3.md. The additional engagement toggle, triggers, frequency caps, experiments and budgets there are proposals for review, not silently approved E1–E3 changes. No notifications or scheduled campaigns have been implemented/enabled by these documents.
+AM authorizes design work on an evidence-informed return-use system. See notification-engagement-proposal-v0.3.md. AM subsequently accepted the engagement proposal on 4 December 2026: its additional toggle, useful-event triggers, initial frequency limits, suppression rules and evaluation direction are accepted by AM. This is not assumed NK/CS agreement or approval of unselected providers, exact experiment sizing or new privacy data flows. No notifications or scheduled campaigns have been implemented/enabled by these documents.
 
 Remaining: Groups F–G and explicitly unresolved methodology/engineering/research details.
+
+## Engagement proposal acceptance
+AM explicitly accepted notification-engagement-proposal-v0.3.md on 4 December 2026. Initial delivery defaults are testable product choices, not proven optimal settings. Implementation, privacy/measurement review and team alignment remain outstanding; no campaign has been enabled. Groups F–G remain unanswered.
