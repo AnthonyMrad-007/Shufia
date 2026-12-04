@@ -1,7 +1,7 @@
 # AM responses to the v0.3 decision worksheet
 
-Source: Anthony's answers in the Shufia planning conversation, 3 December 2026.
-Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups B–G are unanswered in this response record.
+Source: Anthony's answers in the Shufia planning conversation, 3–4 December 2026.
+Status: AM's confirmed responses; not a claim of agreement by NK/CS or completed scientific/legal validation. The original worksheet and source snapshots remain unchanged. Groups A–B have AM responses; Groups C–G are unanswered in this response record.
 
 ## A1 Assessment objective
 AM wants a more accurate, relevant and intelligent evidence-based product assessment, considering ingredient-related concerns and food nutrition (for example sugar and fat), with allergy concerns addressed through personal compatibility. The comparison with Yuka expresses a product ambition, not a verified description of Yuka or evidence that Shufia performs better.
@@ -28,4 +28,34 @@ AM accepts preserving original/corrected input versions and provenance. An asses
 AM accepts that a higher general score cannot justify calling a product better for the user when personal restrictions conflict or compatibility is uncertain. Explain the general score separately and preserve prominent conflicts/uncertainty; do not claim personal suitability.
 
 ## Sprint implications
-Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups B–G.
+Implementation can model missing/partial/unknown states, hard versus soft preferences, and private correction provenance. Numerical scoring and evidence-based conclusions remain blocked on the unapproved methodology. This record does not authorize a whole implementation sprint or close Groups C–G.
+
+## Group B — capture and processing
+
+Confirmed by AM on 4 December 2026: accept B1–B6 suggestions, with the clarified barcode-versus-photo distinction.
+
+### Barcode fast path and photo queue boundary
+Ordinary barcode scans perform a catalogue lookup and display available results without uploading a photo or running OCR. Immediate display is an interaction goal, not a guarantee of network latency or provider availability. The two-photo pending queue and 24-hour expiry do not limit barcode scans.
+
+Label photos are for unknown/missing products, incomplete information, or reporting label differences. They may await permitted connectivity, OCR and confirmation. Failed/missing barcode lookup shows its state and offers retry, manual entry or label capture rather than promising a complete result.
+
+### B1 Event order
+On allowed connectivity, upload the label photo, extract text, confirm uncertain essential text, then assess using confirmed inputs. Reliable barcode matches can display catalogue results immediately. Preserve automatic-upload settings, including mobile-data defaults.
+
+### B2 Photo/product association
+Support explicit associations between a product and additional front/back/ingredient photos. For two products in one photo, associate each label region explicitly; never silently assume adjacent ingredient text belongs to a product.
+
+### B3 Partial success
+Display the successful result immediately without waiting for the other operation. Hide failed product cards and provide a brief failure notice with retry. Missing fields remain visible in successful but incomplete records.
+
+### B4 Retry semantics
+Initial attempt plus three retries means four total automatic attempts for temporary failures only, coordinated per product operation across mobile/API/workers rather than multiplied at every layer. Exact timeout/backoff values remain engineering decisions. Manual retry limits and precise time budgets are not established by this answer.
+
+### B5 Queue handoff and expiry
+Free a pending-photo slot after confirmed server acceptance. The 24-hour expiry applies to photos awaiting upload; accepted server jobs have a separate lifecycle. Exact expiry-during-transfer behavior and accepted-job retention remain to specify; acceptance is not processing success.
+
+### B6 Failure and resume
+Block a third pending photo with options to discard or upload existing ones. Select at most two products per photo. Request a retake when unreadable. Preserve pending work across restart, subject to expiry. Cancellation must not erase completed results. Detailed cancellation behavior for already-accepted server jobs remains to specify.
+
+## Remaining questions
+Groups C–G remain unanswered. B4/B5/B6 engineering/lifecycle details identified above remain open rather than silently assigned defaults. Preserve the original worksheet as the complete traceability list.
