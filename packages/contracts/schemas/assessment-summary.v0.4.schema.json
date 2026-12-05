@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shufia:contract:assessment-summary:0.4",
+  "title": "Proposed Shufia assessment summary v0.4",
+  "$comment": "No numerical scale or formula is selected. Method approval, actual sufficiency, evidence applicability and ownership are semantic checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "input_version",
+    "overall_score",
+    "compatibility",
+    "product_data_state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "input_version": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "product_data_state": {
+      "enum": [
+        "complete",
+        "incomplete",
+        "unknown"
+      ]
+    },
+    "overall_score": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "value",
+            "method_version"
+          ],
+          "properties": {
+            "status": {
+              "const": "available"
+            },
+            "value": {
+              "type": "number"
+            },
+            "method_version": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "const": "unavailable"
+            },
+            "reason": {
+              "enum": [
+                "method_not_configured",
+                "insufficient_information",
+                "not_assessed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "finding",
+        "checked_domains",
+        "unchecked_domains"
+      ],
+      "properties": {
+        "coverage": {
+          "enum": [
+            "none",
+            "partial",
+            "complete"
+          ]
+        },
+        "finding": {
+          "enum": [
+            "unknown",
+            "no_conflict_found",
+            "conflict_found"
+          ]
+        },
+        "checked_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "unchecked_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "finding": {
+                "const": "unknown"
+              },
+              "checked_domains": {
+                "maxItems": 0
+              },
+              "unchecked_domains": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_domains": {
+                "minItems": 1
+              },
+              "unchecked_domains": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checked_domains": {
+                "minItems": 1
+              },
+              "unchecked_domains": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

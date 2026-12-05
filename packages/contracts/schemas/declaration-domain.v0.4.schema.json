@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shufia:contract:declaration-domain:0.4",
+  "title": "Proposed Shufia declaration domain v0.4",
+  "$comment": "Per-domain projection. Alias normalization, domain validity, contradictory domain data and profile ownership need semantic validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "status",
+    "entries"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "status": {
+      "enum": [
+        "declared",
+        "none_declared",
+        "unanswered"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "concept_ref": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "declared"
+        },
+        "entries": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "enum": [
+            "none_declared",
+            "unanswered"
+          ]
+        },
+        "entries": {
+          "maxItems": 0
+        }
+      }
+    }
+  ]
+}

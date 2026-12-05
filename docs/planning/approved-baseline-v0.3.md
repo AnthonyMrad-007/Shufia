@@ -2,6 +2,8 @@
 
 Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS
 
+> Historical baseline. For the 5 December post-response design, read [current baseline v0.4](current-baseline-v0.4.md) and [reconciliation](decision-reconciliation-v0.4.md). Preserve this file for provenance; its blanket deferred statuses do not override AM's subsequent responses.
+
 ## Approved scope
 - Shufia is an English-core Android app. Arabic is optional. Shufia Admin is a separate mobile package on shared backend infrastructure, with independent staff access and 2FA.
 - Initial market direction is Lebanon/Middle East; specific country eligibility and access for ages 16–17 are not approved rollout policies.

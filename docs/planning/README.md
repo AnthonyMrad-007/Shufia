@@ -4,11 +4,16 @@ Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS
 
 Prepared from NK's design discussions for a joint review with partners AM and CS. Meeting date/time and participant availability are not set.
 
+## Current design pass updated 5 December 2026
+
+Start with [current baseline v0.4](current-baseline-v0.4.md), [all 32 reconciled responses and remaining dependencies](decision-reconciliation-v0.4.md), [workflow states](workflow-states-v0.4.md), [logical persistence](database-logical-design-v0.4.md) and [HTTP/SSE design](http-sse-design-v0.4.md).
+NK requested proceeding from the supplied answers. AM attribution and scientific/privacy/engineering holds remain explicit. The older blanket A–G deferral below is historical; it is not the current status of every subdecision. v0.4 is design advancement, not implementation or joint scientific/legal approval. See [design-pass closeout](design-pass-closeout-v0.4.md) for validation and the next bounded work.
+
 ## AM responses updated 4 December 2026
 
 Anthony has now answered all 32 A1–G4 items. Read [AM responses](am-responses-v0.3.md), the [sprint handoff for NK](am-sprint-handoff-v0.3.md) and the [accepted engagement notification design](notification-engagement-proposal-v0.3.md) before using the original deferred statuses below. These record AM's decisions, not presumed NK/CS agreement. Scientific/privacy review and explicitly open details remain dependencies. The historical source snapshots are unchanged.
 
-## Read in this order
+## Original v0.3 pre-meeting read order
 1. [Approved baseline and status rules](approved-baseline-v0.3.md)
 2. [Full meeting preparation agenda](team-meeting-agenda-v0.3.md)
 3. [Decision worksheet covering A–G](decision-worksheet-v0.3.md)
