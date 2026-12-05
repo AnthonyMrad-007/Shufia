@@ -32,7 +32,7 @@ No production deployment, database import, external collection or scheduling is 
 
 ## Design and team review
 
-The [v0.3 design sprint and meeting pack](docs/planning/README.md) records approved scope, deferred A–G decisions, proposed architecture, a conceptual ownership model and meeting preparation. It is a review pack, not implemented functionality or final scientific/privacy approval.
+The [design pack](docs/planning/README.md) includes the [post-response baseline v0.4](docs/planning/current-baseline-v0.4.md), all 32 reconciled A–G responses, remaining dependencies and updated workflow/data/HTTP-SSE design. The original v0.3 meeting pack is preserved. These are design artifacts, not implemented functionality or final scientific/privacy approval.
 
 ## Team workflow
 

@@ -1,0 +1,457 @@
+{
+  "synthetic": true,
+  "notice": "Structural fixtures only; hypothetical numeric example is not a proposed scoring scale or a validated method.",
+  "cases": [
+    {
+      "schema": "operation",
+      "name": "queued has no terminal payload",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "queued",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "running has no terminal payload",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "running",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "cancelled has no terminal payload",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "cancelled",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "success has result reference",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "succeeded",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "result": {
+          "kind": "extraction",
+          "id": "synthetic-extraction-1"
+        }
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "success without result rejected",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "succeeded",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "failure has safe typed error",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "failed",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "error": {
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "message": "Try again later"
+        }
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "failure without error rejected",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "failed",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "needs input is actionable",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "needs_input",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "input_required": {
+          "kind": "confirmation",
+          "id": "synthetic-confirmation-1"
+        }
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "needs input without resource rejected",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "needs_input",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z"
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "running cannot claim a final result",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "running",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "result": {
+          "kind": "assessment",
+          "id": "synthetic-assessment-1"
+        }
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "success cannot also be failed",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "succeeded",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "result": {
+          "kind": "assessment",
+          "id": "synthetic-assessment-1"
+        },
+        "error": {
+          "code": "X",
+          "message": "X"
+        }
+      }
+    },
+    {
+      "schema": "operation",
+      "name": "owner injection field rejected",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-operation-1",
+        "kind": "extraction",
+        "state": "queued",
+        "revision": 1,
+        "created_at": "2026-12-05T00:00:00Z",
+        "updated_at": "2026-12-05T00:00:00Z",
+        "owner_id": "another-principal"
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "method pending is explicit",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "unavailable",
+          "reason": "method_not_configured"
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "unknown",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "unavailable score cannot carry a number",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "unavailable",
+          "reason": "insufficient_information",
+          "value": 80
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "unknown",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "available number requires method reference",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "available",
+          "value": 80
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "unknown",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "hypothetical available structural shape",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "available",
+          "value": 12.5,
+          "method_version": "synthetic-not-a-real-method"
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "unknown",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "unanswered is not no-conflict",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "unavailable",
+          "reason": "method_not_configured"
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "no_conflict_found",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "partial checks retain unchecked domains",
+      "valid": true,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "unavailable",
+          "reason": "method_not_configured"
+        },
+        "compatibility": {
+          "coverage": "partial",
+          "finding": "no_conflict_found",
+          "checked_domains": [
+            "food_allergy"
+          ],
+          "unchecked_domains": [
+            "contact_sensitivity"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "complete cannot leave unchecked domains",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "unavailable",
+          "reason": "method_not_configured"
+        },
+        "compatibility": {
+          "coverage": "complete",
+          "finding": "no_conflict_found",
+          "checked_domains": [
+            "food_allergy"
+          ],
+          "unchecked_domains": [
+            "contact_sensitivity"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "assessment-summary",
+      "name": "empty method reference rejected",
+      "valid": false,
+      "instance": {
+        "id": "synthetic-assessment-1",
+        "input_version": "synthetic-input-v1",
+        "product_data_state": "incomplete",
+        "overall_score": {
+          "status": "available",
+          "value": 1,
+          "method_version": "  "
+        },
+        "compatibility": {
+          "coverage": "none",
+          "finding": "unknown",
+          "checked_domains": [],
+          "unchecked_domains": [
+            "food_allergy"
+          ]
+        }
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "declared with entry",
+      "valid": true,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "declared",
+        "entries": [
+          {
+            "term": "synthetic ingredient"
+          }
+        ]
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "declared empty rejected",
+      "valid": false,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "declared",
+        "entries": []
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "none with entry rejected",
+      "valid": false,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "none_declared",
+        "entries": [
+          {
+            "term": "synthetic ingredient"
+          }
+        ]
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "explicit none accepted",
+      "valid": true,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "none_declared",
+        "entries": []
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "explicit unanswered accepted",
+      "valid": true,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "unanswered",
+        "entries": []
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "whitespace-only term rejected",
+      "valid": false,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "declared",
+        "entries": [
+          {
+            "term": "  "
+          }
+        ]
+      }
+    },
+    {
+      "schema": "declaration-domain",
+      "name": "caller cannot set approval",
+      "valid": false,
+      "instance": {
+        "domain": "food_allergy",
+        "status": "declared",
+        "entries": [
+          {
+            "term": "synthetic ingredient"
+          }
+        ],
+        "approved": true
+      }
+    }
+  ]
+}
