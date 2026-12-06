@@ -15,8 +15,8 @@ This extends [current baseline](../planning/current-baseline-v0.4.md) and the [r
 - [ADR 0002: application session model](../adr/0002-application-sessions.md)
 - [ADR 0003: database layout](../adr/0003-database-layout.md)
 
-ADR 0003 records NK's accepted two-database boundary dated 6 December 2026: identity/activity/runtime together, catalogue separate. ADRs 0001 and 0002 remain proposed pending NK's answers. Default recommendations are not approvals. Separate consumer/staff runtime profiles below are also a proposed refinement of the approved shared-server/separate-access requirement, not a newly approved deployment.
-This pass does not choose libraries, exact session durations, resource sizes, scoring rules, personal-data retention, providers or deployment hosts.
+ADR 0003 records NK's accepted two-database boundary dated 6 December 2026: identity/activity/runtime together, catalogue separate. ADR 0002 now records NK's accepted opaque tokens and weekly password prompts, also dated 6 December. ADR 0001 (backend language) remains proposed pending NK's answer. Default recommendations are not approvals. Separate consumer/staff runtime profiles below are also a proposed refinement of the approved shared-server/separate-access requirement, not a newly approved deployment.
+The weekly prompt interval and provider sign-in for Google/Apple accounts are accepted; other session/token lifetimes, exact provider reauthentication mechanics, libraries, resource sizes, scoring rules, personal-data retention, providers and deployment hosts remain open.
 
 ## Source and precedence
 Base: PR #2 at a3005de04fe9a365d6135f170be65c23a7982d6c. AM responses/handoff/notification extension are preserved. Existing monorepo paths stay intact; names of future runtime components below are design identifiers.

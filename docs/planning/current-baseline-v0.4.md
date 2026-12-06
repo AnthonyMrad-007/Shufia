@@ -1,11 +1,14 @@
 # Shufia current design baseline v0.4
 
-Version v0.4 | Updated 5 December 2026 | NK, AM and CS
+Version v0.4 | Updated 6 December 2026 | NK, AM and CS
 
 Read [reconciliation](decision-reconciliation-v0.4.md) for all 32 dispositions and residual R01–R10. This is a design consolidation from AM's recorded responses following NK's instruction; source attribution and explicit holds remain intact.
 
 ## Database decision recorded 6 December 2026
 NK selected one application database for identity, user activity and application runtime, and another database for the catalogue. See [ADR 0003](../adr/0003-database-layout.md). This does not choose two physical servers. Cross-database references/publication need explicit engineering contracts; all selected private guest-import data remains in the application database.
+
+## Session decision recorded 6 December 2026
+NK selected opaque Shufia tokens and weekly password prompts. See [ADR 0002](../adr/0002-application-sessions.md) and the [session/access specification](../architecture/session-access-spec-v0.4.md). Silent renewal must not postpone the weekly prompt. Google/Apple accounts sign in again through their provider weekly, without an extra Shufia password. Exact provider reauthentication mechanics, expiry/offline behavior and other lifecycle values remain open; staff 2FA and guest access remain independent.
 
 ## Product and platform
 Android Shufia and distinct Shufia Admin packages; Flutter/Dart, Express/Node.js, PostgreSQL, modular API/background workers and PostgreSQL durable jobs. Separate Redis cache/limiter instances remain the intended design. Preserve AM's apps/mobile, apps/api, services/catalogue-worker, packages/contracts, database and infra paths.

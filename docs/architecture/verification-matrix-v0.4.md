@@ -21,6 +21,7 @@ Status: planned design acceptance evidence. None of the runtime/security cases b
 | ARC-14 | Runtime validation remains required regardless of language | Malformed and semantically inconsistent external payloads rejected before domain use | Contracts/API |
 | ARC-15 | Account switches do not expose previous private state | Compare/history/queue/stream/notification state reconciled to the active principal | Mobile/identity |
 | ARC-16 | Unknown operational settings cannot imply unlimited access | Missing admission/lifecycle/provider policy fails readiness or denies affected new work | Configuration/platform |
+| ARC-17 | Silent renewal cannot postpone the weekly prompt | Advance a controlled clock across seven days; renewal leaves the qualifying full-authentication timestamp unchanged. Verify resolved local/federated, multi-device, offline and stream boundary policies when specified | Identity/mobile |
 
 ## Evidence classification
 The existing 27 synthetic JSON Schema cases validate only the v0.4 structural fragments. They do not prove the cases above. Foundation CI checks repository files/whitespace; it does not prove sessions, grants, migrations, streaming, threat defenses or model quality.
@@ -30,5 +31,5 @@ Final workload targets, retention, replay lifetime, quota units and provider rig
 Complete documentation links/status checks and repository-required checks before publication. Do not invent runtime test results, rerun unrelated application tests that do not exist, or turn a proposed ADR into an accepted decision without an answer.
 
 ## Documentation checks recorded 6 December 2026
-Repository foundation check passed for 100 tracked files; staged whitespace check passed. All 32 relative links in the nine changed documents resolved, ARC-01 through ARC-16 were present once, and the three ADRs remained proposed. Mermaid source fences were balanced; no renderer test was performed.
-The operation/assessment/declaration fragments and their 27 prior synthetic cases are unchanged and were not rerun for this documentation-only refinement. None of ARC-01–ARC-16 is claimed as an executed runtime test.
+Repository foundation check passed for 100 tracked files; staged whitespace check passed. All 32 relative links in the nine changed documents resolved, ARC-01 through ARC-16 were present once, and the three ADRs remained proposed at that earlier check. NK subsequently accepted ADR 0003 (two databases) and ADR 0002 (opaque tokens with weekly prompts); ADR 0001 remains proposed. Mermaid source fences were balanced; no renderer test was performed.
+The operation/assessment/declaration fragments and their 27 prior synthetic cases are unchanged and were not rerun for this documentation-only refinement. None of ARC-01–ARC-17 is claimed as an executed runtime test.

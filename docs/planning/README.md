@@ -6,7 +6,7 @@ Prepared from NK's design discussions for a joint review with partners AM and CS
 
 ## Architecture refinement dated 6 December 2026
 
-Read the [runtime/access/data specification](../architecture/README.md) and [planned architecture checks](../architecture/verification-matrix-v0.4.md). Backend language and session representation remain proposed ADRs. NK accepted the application-versus-catalogue database split on 6 December; ADR 0003 and the data-access specification record it. They are not inferred approvals or implemented components.
+Read the [runtime/access/data specification](../architecture/README.md) and [planned architecture checks](../architecture/verification-matrix-v0.4.md). Backend language remains a proposed ADR. NK accepted opaque tokens and weekly password prompts on 6 December; ADR 0002 and the session-access specification record the decision and remaining lifecycle questions. NK accepted the application-versus-catalogue database split on 6 December; ADR 0003 and the data-access specification record it. They are not inferred approvals or implemented components.
 
 ## Current design pass updated 5 December 2026
 
