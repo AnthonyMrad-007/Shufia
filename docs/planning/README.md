@@ -4,6 +4,10 @@ Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS
 
 Prepared from NK's design discussions for a joint review with partners AM and CS. Meeting date/time and participant availability are not set.
 
+## Architecture refinement dated 6 December 2026
+
+Read the [runtime/access/data specification](../architecture/README.md) and [planned architecture checks](../architecture/verification-matrix-v0.4.md). Backend language, session representation and database layout have proposed ADRs awaiting NK's answers. They are not inferred approvals or implemented components.
+
 ## Current design pass updated 5 December 2026
 
 Start with [current baseline v0.4](current-baseline-v0.4.md), [all 32 reconciled responses and remaining dependencies](decision-reconciliation-v0.4.md), [workflow states](workflow-states-v0.4.md), [logical persistence](database-logical-design-v0.4.md) and [HTTP/SSE design](http-sse-design-v0.4.md).
