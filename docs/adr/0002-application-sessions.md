@@ -10,7 +10,7 @@ Application identities and session records belong in the application database, s
 
 ## Design consequences
 Keep token values meaningless and free of private profile data. Server-side checks determine ownership, current access gates, revocation and staff assurance. Token format does not by itself implement these checks.
-Persistent login and silent renewal are permitted between weekly prompts. The weekly interval is seven days; exact access/refresh lifetimes, full-authentication timestamp scope, expiry gating, offline behavior, recovery and in-flight stream handling require the session contract pass.
+Persistent login and silent renewal are permitted between weekly prompts. The weekly interval is seven days; NK also accepted multiple devices with an independent weekly timer per device/session and continued offline captures when weekly sign-in is due. Uploads/authenticated server actions wait for sign-in; existing two-photo, two-products-per-photo and 24-hour queue limits remain. Exact access/refresh lifetimes, remaining expiry gating, recovery and in-flight stream handling require the session contract pass.
 For local-password accounts the weekly prompt requests the Shufia password. NK selected signing in again through Google/Apple each week for provider accounts, without an additional Shufia password. Shufia must never collect a Google/Apple password. Provider support and proof freshness must be verified before promising forced provider reauthentication.
 Guest credentials do not have a password; this decision does not silently require guest registration. Independent staff 2FA and any stricter staff policy still apply.
 

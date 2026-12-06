@@ -44,7 +44,7 @@ The two database nodes are accepted logical boundaries, not a requirement for tw
 Retain apps/api as the API root. Each domain module exposes use-case interfaces; HTTP controllers map transport inputs/errors and do not contain scientific methods, SQL ownership logic or model prompts inline.
 Proposed dependency order: transport handler -> application use case -> domain rules/ports; repositories/adapters implement ports. Runtime composition supplies dependencies. Workers reuse authorized application use cases rather than bypassing invariants with arbitrary SQL.
 Shared packages may contain contract types and non-sensitive value objects. Do not create a shared repository that lets every module write every table without explicit ownership.
-TypeScript versus JavaScript is ADR 0001; no compiler/dependency changes are included.
+TypeScript for new Express application/domain code is accepted in ADR 0001; no compiler/dependency changes are included.
 
 ## Inbound request lifecycle
 1. Establish transport limits and correlation reference; validate the route and basic request shape.

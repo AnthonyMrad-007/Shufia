@@ -62,7 +62,7 @@ These are accepted-by-AM testable product choices, not scientifically establishe
 | R01 | Scoring method, inputs, evidence validation and input threshold | Numerical score implementation and claims |
 | R02 | Privacy/retention/deletion/consent/age/hosting/external transfer review | Real sensitive profiles, external personal-context processing and launch |
 | R03 | Expiry during transfer, queue ownership scope, accepted-job lifecycle/cancellation | Final capture state/API details |
-| R04 | Timeout/backoff/manual retry, guest quotas and remaining session/recovery values; opaque tokens and weekly password prompts accepted by NK on 6 December | Final admission/abuse/auth operational configuration |
+| R04 | Timeout/backoff/manual retry, guest quotas and remaining session/recovery values; opaque tokens, weekly password/provider prompts, independent multi-device timers and offline captures while sign-in is due accepted by NK on 6 December | Final admission/abuse/auth operational configuration |
 | R05 | Category criteria, public structured visibility/moderation, review lifecycle | Final feedback/public reputation behavior |
 | R06 | AI allowance units/window/budget, reservation/refund and extra-context boundary | Production chatbot accounting/context contract |
 | R07 | Staff bootstrap, recovery and designated identities | Staff provisioning/release |
