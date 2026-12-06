@@ -1,23 +1,31 @@
 # Shufia data access and transaction specification
 
 Version v0.4 | Architecture refinement dated 6 December 2026
-Status: proposed engineering specification. The reference layout assumes the recommendation in ADR 0003 (one PostgreSQL database with domain schemas/roles), which is not yet approved. Separate databases would require a revised atomic-import/transaction design rather than silently weakening C3.
+Status: NK accepted the two-database boundary in ADR 0003 on 6 December 2026. The domain namespaces, privilege layout and cross-database mechanics below are proposed engineering details.
 
-## Candidate domain layout
-| Namespace | Owns | Normal authorized writers |
+## Database boundary and candidate namespaces
+| Database | Namespace | Owns |
 | --- | --- | --- |
-| identity | Principal identities, session verifiers, assurance and grants | Narrow identity/access use cases |
-| profiles | Explicit declarations, versions and import stages | Profile/import coordinator |
-| catalogue | Product/formulation identifiers, observations and grouping | Scoped catalogue ingestion and reviewed publication commands |
-| evidence | Sources/claims/method revisions and publication state | Evidence review/publication use cases |
-| activity | Scans, purchases, use declarations and experience feedback | Consumer activity/feedback use cases; no guest review submission |
-| discovery | Comparison selections and recommendation execution references | Authorized discovery use cases |
-| assistant | Conversations/messages/citations and logical inference requests | Registered-user assistant coordinator and scoped worker publication |
-| processing | Durable jobs, attempts, events, idempotency and outbox | Application coordinators and lease-checked workers |
-| governance | Audit, policy references, privacy operations and approved aggregates | Capability-specific governance use cases |
+| Application | identity | Principal identities, session verifiers, assurance and grants |
+| Application | profiles | Explicit declarations, versions and import stages |
+| Application | activity | Scans, dated purchases, use and experience feedback |
+| Application | private_inputs | Private provisional products, captures and extraction versions |
+| Application | discovery | Owned comparison selections and recommendation executions |
+| Application | assistant | Conversations, citations and logical inference/usage references |
+| Application | processing | Durable jobs, attempts, events, idempotency and app outbox |
+| Application | governance | Audit, policy references, privacy operations, scheduling and approved aggregates |
+| Catalogue | catalogue | Shared products, formulation versions, ingredient mappings, identifiers and source observations |
+| Catalogue, proposed placement | evidence | Shared source/claim revisions and rights/provenance; method-registry placement still needs review |
 
-Schemas organize data; actual privileges/roles, trusted query paths and principal checks enforce access. There is no claim that sharing a database creates strict per-user isolation automatically. Exact grants/RLS or narrowly scoped functions need the physical database pass.
-Use qualified identifiers and a controlled search path; do not interpolate schema/table names from client input.
+The two databases may initially share a PostgreSQL cluster/host; they are separate connection targets. Domain schemas and roles can still organize/enforce allowed service access inside each. Schema names alone do not enforce isolation. Use qualified identifiers and a controlled search path; never interpolate schema/table names from client input.
+No consumer identities, allergy profiles, private histories or private corrections belong in the shared catalogue database. Catalogue-only ingestion credentials must not gain application-database access.
+
+## Cross-database reference contract
+Store stable catalogue product/formulation/version references in owned application records. A catalogue reference is not a native cross-database foreign key. Validate relationships through the catalogue adapter and retain enough rights-permitted provenance for historical results.
+Do not copy an entire upstream catalogue into the application database to simulate a join. Minimal fact snapshots, if needed for reproducibility/display, require the source-rights and retention policy; references alone may become unavailable and must not be portrayed as verified current facts.
+Guest import commits selected private data and guest-credential retirement solely in the application database. It does not rewrite shared catalogue identities as a side effect.
+Shared publication uses an app-side authorized command/audit intent, an idempotent catalogue-side revision/command receipt and a reconciled app-side outcome. A lost response must be recovered through the same command identity, not a second publication. Catalogue content and application outcome/audit do not share a simple local transaction.
+Exact authorization timing, cancellation, withdrawal/in-flight ordering and reconciliation between those commits still need the command-protocol pass; do not claim zero cross-database races are solved here.
 
 ## Runtime database roles
 Propose a privileged migration owner unavailable to runtime processes. Runtime roles receive only required schema/object privileges and no broad DDL, superuser or blanket role-administration authority.
@@ -35,8 +43,8 @@ Use optimistic revisions for profile, feedback and staff drafts. Stale revisions
 | Command | Proposed atomic boundary | Work outside transaction |
 | --- | --- | --- |
 | Create durable work | Idempotency reservation, originating resource, operation/job reference | External provider calls |
-| Import selected guest data | Revalidate proofs/revisions, selected data changes, resolved conflicts, migration outcome and guest-credential retirement | Preview, user decisions, expensive normalization where safe |
-| Publish shared revision | Target draft revision, required distinct reviewer authorization, approved content/version, audit/outbox | Cache delivery and external notifications |
+| Import selected guest data | Application DB: revalidate proofs/revisions, selected private changes, resolved conflicts, migration outcome and guest-credential retirement | Preview, user decisions, expensive normalization where safe |
+| Publish shared revision | Catalogue-side content/version and idempotent receipt/outbox; separate application-side command/audit/outcome | Reconciliation across both commits; not one cross-database transaction |
 | Publish worker result | Lease/generation/cancellation/access checks, result reference, terminal operation and required outbox | Model/provider execution |
 | Record purchase | Owner/target validation, dated event and idempotency outcome | UI reminder scheduling from durable event |
 | Update current feedback | Registered owner, criterion/input references, immutable revision and current pointer | Any unapproved public display/aggregation |
@@ -52,7 +60,7 @@ Personal deletion/retention effects remain policy-dependent; immutable provenanc
 ## Idempotency and outbox
 Proposed uniqueness binds principal realm/reference, command/method, concrete target and idempotency key, with a digest of relevant validated content. Conflicting reuse returns a conflict; an authorized identical replay references the original durable result.
 Reserve and commit with the domain effect; avoid a check-then-insert race. Do not rely on Redis alone for durable purchase/import/result deduplication. Exact replay lifetime and response retention remain R02/R04/R06.
-An outbox event is committed with its originating state change. Delivery can repeat; consumers deduplicate by a stable effect reference and revalidate present eligibility. Redis pub/sub may assist observation but cannot be the only record of completed work.
+Each database's outbox event is committed with its own originating state change. A logical event spanning databases needs an explicit reconciliation protocol. Delivery can repeat; consumers deduplicate by a stable effect reference and revalidate present eligibility. Redis pub/sub may assist observation but cannot be the only record of completed work.
 
 ## Lease and publication fencing
 A worker must prove it still owns the claimed lease/generation before publishing. Heartbeat/expiry, attempt counters and result commit must be coordinated; a superseded worker cannot overwrite a newer result.
@@ -64,7 +72,7 @@ Define selection/withdrawal ordering and in-flight responses in acceptance tests
 Cache invalidation follows committed outbox events. Cache outages must not create alternative authoritative product/profile records.
 
 ## Migration ownership
-Keep existing catalogue migrations with their verified owner until recovered history is reviewed. Promote shared migrations deliberately with unique execution ownership; never run the same change independently through API and worker startup.
+Keep separate migration execution/history and recovery procedures for the application and catalogue databases. Keep existing catalogue migrations with their verified owner until recovered history is reviewed. Promote shared migrations deliberately with unique execution ownership; never run the same change independently through API and worker startup.
 Migrations run through the controlled migration role and reviewed release procedure. Do not rewrite applied migrations, commit real dumps or generate an approved production schema from unresolved lifecycle/scoring details.
 
 ## Reference

@@ -4,6 +4,9 @@ Version v0.4 | Updated 5 December 2026 | Design consolidation
 
 This refines the [v0.3 conceptual model](conceptual-data-model-v0.3.md) from the recorded answers. It is not final SQL, executable migrations or permission to process real sensitive profiles. Exact types/indexes and retention require another pass.
 
+## Database placement recorded 6 December 2026
+NK selected an application database for identity, user activity and runtime, plus a separate catalogue database. Keep private provisional products, profiles/imports, feedback, jobs, conversations and notification/accounting state in the application database. Shared catalogue references from those records are versioned external references, not native cross-database foreign keys. See [ADR 0003](../adr/0003-database-layout.md) and [data-access specification](../architecture/data-access-spec-v0.4.md). Shared evidence placement remains proposed. The relation groups below describe ownership, not one physical database.
+
 ## Ownership and identity
 Proposed principal realms: guest, consumer and staff. Consumer/guest-owned data never becomes staff-owned because email matches. Authentication identities reference issuer/provider subject and principal; proof-based linking is distinct from matching an email string.
 A session/credential references one principal and assurance context. Guest IDs are not credentials. Profile/review/import/job references must pass owner checks, not merely UUID syntax validation.

@@ -4,6 +4,9 @@ Version v0.4 | Updated 5 December 2026 | NK, AM and CS
 
 Read [reconciliation](decision-reconciliation-v0.4.md) for all 32 dispositions and residual R01–R10. This is a design consolidation from AM's recorded responses following NK's instruction; source attribution and explicit holds remain intact.
 
+## Database decision recorded 6 December 2026
+NK selected one application database for identity, user activity and application runtime, and another database for the catalogue. See [ADR 0003](../adr/0003-database-layout.md). This does not choose two physical servers. Cross-database references/publication need explicit engineering contracts; all selected private guest-import data remains in the application database.
+
 ## Product and platform
 Android Shufia and distinct Shufia Admin packages; Flutter/Dart, Express/Node.js, PostgreSQL, modular API/background workers and PostgreSQL durable jobs. Separate Redis cache/limiter instances remain the intended design. Preserve AM's apps/mobile, apps/api, services/catalogue-worker, packages/contracts, database and infra paths.
 Lebanon first, conditional 18+ launch direction; English UI. Packaged food/non-medical personal care; supplements/medicines excluded. English/Arabic/French OCR are tested capability targets, not delivered functionality. Other markets and borderline categories await review.

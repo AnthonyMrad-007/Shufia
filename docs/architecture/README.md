@@ -15,7 +15,7 @@ This extends [current baseline](../planning/current-baseline-v0.4.md) and the [r
 - [ADR 0002: application session model](../adr/0002-application-sessions.md)
 - [ADR 0003: database layout](../adr/0003-database-layout.md)
 
-The ADRs are proposed pending NK's answers. Default recommendations are not approvals. Separate consumer/staff runtime profiles below are also a proposed refinement of the approved shared-server/separate-access requirement, not a newly approved deployment.
+ADR 0003 records NK's accepted two-database boundary dated 6 December 2026: identity/activity/runtime together, catalogue separate. ADRs 0001 and 0002 remain proposed pending NK's answers. Default recommendations are not approvals. Separate consumer/staff runtime profiles below are also a proposed refinement of the approved shared-server/separate-access requirement, not a newly approved deployment.
 This pass does not choose libraries, exact session durations, resource sizes, scoring rules, personal-data retention, providers or deployment hosts.
 
 ## Source and precedence

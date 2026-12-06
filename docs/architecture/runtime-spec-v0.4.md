@@ -13,7 +13,8 @@ Status: proposed engineering specification. Stack, separate admin access and dur
 | worker-processing | OCR/ranking/chat orchestration, durable result publication | No unreviewed external personal-data transfer or staff grants |
 | model-runtime | Optional isolated local model/OCR execution if selected tools require it | No unrestricted database credentials, role changes or model-controlled mutations |
 | notification-runner | Validate approved notification intents and deliver permitted generic payload | No inferred allergy/purchase claims; no campaign enabled in this pass |
-| postgres | Authoritative application and operational records | Not publicly reachable from mobile |
+| application-database | Identity, private activity and application runtime/operational records | Not publicly reachable from mobile |
+| catalogue-database | Shared catalogue identities/formulations/source facts | Separate database connection and privilege boundary; no private profiles |
 | redis-cache | Rebuildable reviewed shared read representations | Not the authority for ownership, ingredients or private context |
 | redis-limiter | Distributed admission state, separately managed from cache | Not the only durable AI usage/cost record |
 | private-storage | Authorized photos/exports and controlled service access | No public access to private captures |
@@ -29,12 +30,15 @@ flowchart TB
     A["Shufia Admin"] --> I
     I --> P["Consumer API profile"]
     I --> S["Staff API profile"]
-    P --> D[("Authoritative PostgreSQL")]
+    P --> D[("Application database")]
     S --> D
+    P --> K[("Catalogue database")]
+    S --> K
     D --> W["Scoped worker runtimes"]
+    W --> K
     W --> X["Approved adapters and model runtime"]
 ```
-The diagram omits Redis/storage for readability. It does not assign hosts, public database ports or permission to connect a model to PostgreSQL.
+The two database nodes are accepted logical boundaries, not a requirement for two physical hosts. Catalogue reads and reviewed writes use distinct allowed service roles; cross-database publication is coordinated, not locally atomic. The diagram omits Redis/storage for readability. It does not assign hosts, public database ports or permission to connect a model to PostgreSQL.
 
 ## Code boundaries
 Retain apps/api as the API root. Each domain module exposes use-case interfaces; HTTP controllers map transport inputs/errors and do not contain scientific methods, SQL ownership logic or model prompts inline.

@@ -3,6 +3,8 @@
 Version v0.4 | Architecture refinement dated 6 December 2026
 Status: proposed engineering specification. ADR 0002 chooses the Shufia session representation; lifetimes, recovery and staff bootstrap remain R04/R07. No credential implementation is added.
 
+Application identities/session records belong in the accepted application database, not the catalogue database. Token representation remains ADR 0002's open choice.
+
 ## Identity separation
 Model guest, registered consumer and staff as separate security contexts. The same email can exist in consumer/staff contexts without sharing sessions or privileges. A guest credential authorizes that guest's permitted records; a guest identifier alone authorizes nothing.
 Google/Apple proof is verified in the authentication flow to establish/link a consumer identity. It is not blindly accepted as a Shufia staff session. Use maintained protocol libraries and validate provider-specific claims/proof; exact SDKs/redirect/PKCE details require the authentication contract pass.
