@@ -1,0 +1,21 @@
+{
+  "prepared_date": "2026-12-08",
+  "version": "v0.3",
+  "files": [
+    {
+      "file": "Shufia_Meeting_Brief_v0.3_2026-12-08.docx",
+      "bytes": 45076,
+      "sha256": "dc2c8f9ecbeac1cb75079728acb8f2945b7b016707152139eb4edcdb795045bb"
+    },
+    {
+      "file": "Shufia_Decision_Workbook_v0.3_2026-12-08.html",
+      "bytes": 163871,
+      "sha256": "f185c240efa0442b4dca8fc2d50dc578926111d9a22e726622d930d38dfc4a65"
+    },
+    {
+      "file": "Shufia_Decision_Workbook_v0.3_2026-12-08.md",
+      "bytes": 206864,
+      "sha256": "f412c3a69f55ab93df972d0e055aaa405db457e0600f8f571c9162f90061379e"
+    }
+  ]
+}

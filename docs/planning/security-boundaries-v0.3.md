@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Original security proposal is preserved; current session/journal/threat specifications govern. See [current specification](../security/threat-model-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia security boundaries and verification design
 
 Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS

@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Original conceptual draft is preserved, not final physical SQL. See [current specification](../database/schema-design-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia conceptual data and ownership model
 
 Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS

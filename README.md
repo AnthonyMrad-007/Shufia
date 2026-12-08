@@ -32,7 +32,7 @@ No production deployment, database import, external collection or scheduling is 
 
 ## Design and team review
 
-The [v0.3 design sprint and meeting pack](docs/planning/README.md) records approved scope, deferred A–G decisions, proposed architecture, a conceptual ownership model and meeting preparation. It is a review pack, not implemented functionality or final scientific/privacy approval.
+Start with the [documentation index](docs/README.md), [current baseline](docs/planning/current-baseline-v0.4.md), [90 decisions with rationale](docs/planning/decision-register-2026-12-08.md), [BRD/PRD](docs/requirements/brd-v0.4.md) and [architecture specifications](docs/architecture/README.md). The [8 December meeting package](docs/planning/meetings/2026-12-08/README.md) includes 106 questions/291 options plus a reconciliation overlay for earlier AM responses. Approved design, individual attribution, proposals and research holds remain distinct. These documents do not claim implemented functionality or passed scientific/privacy/security review.
 
 ## Team workflow
 
