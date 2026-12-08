@@ -1,20 +1,12 @@
 # Backend language
 
-Status: accepted by NK on 6 December 2026; implementation pending.
-Version: v0.4.
+Version v0.4 | Consolidated 8 December 2026 | Asia/Beirut | Design baseline; implementation pending
 
-## Context and source
-The submitted Shufia_Senior_Study_Proposal.docx, sections 4 and 8, fixes Express/Node.js without selecting JavaScript or TypeScript application source. NK subsequently selected TypeScript on 6 December 2026. Preserve the submitted proposal; its private original binary is not copied into this public repository.
+Status: accepted by NK (6 December 2026), implementation pending.
 
-## Decision
-Use TypeScript for new Express application/domain code on Node.js. Keep runtime validation for external JSON, provider data and configuration. Static types do not establish input trustworthiness or scientific correctness.
-Existing catalogue code need not be rewritten merely to adopt the application language; inspect its actual language/build/license and migration ownership first.
+## Decision and reason
+Use TypeScript for new Express/Node application/domain code. Plain JavaScript was considered but not chosen. Compile-time checks help module/DTO consistency; runtime validation remains mandatory for JSON, provider responses, configuration and model input. Type safety is not scientific correctness or input trust.
 
-## Alternatives and consequences
-Plain JavaScript was considered but not selected for the new Express backend. TypeScript adds compiler/build configuration and maintenance and can expose interface mismatches before execution. Exact compiler, libraries, versions and license checks remain open.
+The submitted proposal fixed Express/Node but not the source language; preserve its private original. Existing catalogue code is not rewritten merely to satisfy a new application language: review actual code/rights/build/migrations first. Exact compiler/runtime/package versions remain admission/compatibility decisions.
 
-## Implementation boundary
-This records the language decision; it does not add a compiler, change dependencies, migrate code, deploy services or claim successful TypeScript builds.
-
-## Reference
-https://www.typescriptlang.org/docs/handbook/intro.html
+See [domain structure](../architecture/domain-structure-v0.4.md), [contracts](../architecture/http-contracts-v0.4.md) and [DEC register](../planning/decision-register-2026-12-08.md). No compiler dependency or working backend is created here.

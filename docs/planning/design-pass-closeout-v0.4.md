@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** This is the historical previous pass, not current completion evidence. See [current specification](consolidation-closeout-2026-12-08.md). The original text below is retained for traceability, not new approval.
+
 # Shufia post-response design pass closeout v0.4
 
 Version v0.4 | Updated 5 December 2026

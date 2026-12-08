@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Current QUERY/validation/SSE cursor/bootstrap rules supersede earlier proposals. See [current specification](../architecture/http-contracts-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia HTTP and SSE design v0.4
 
 Version v0.4 | Updated 5 December 2026 | Design consolidation

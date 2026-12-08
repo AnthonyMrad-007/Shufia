@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Original module/queue proposals are historical; current domain/runtime contracts govern. See [current specification](../architecture/domain-structure-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia module contracts and workflow skeletons
 
 Version v0.3 | Prepared 3 December 2026 at 00:29 EET (UTC+02:00) | NK, AM and CS

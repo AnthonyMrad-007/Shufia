@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Current acceptance/fencing/cancellation/accounting and identity-email rules supersede earlier lifecycle proposals. See [current specification](../architecture/durable-work-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia workflow states v0.4
 
 Version v0.4 | Updated 5 December 2026 | Design consolidation

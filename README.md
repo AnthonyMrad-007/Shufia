@@ -32,7 +32,7 @@ No production deployment, database import, external collection or scheduling is 
 
 ## Design and team review
 
-The [design pack](docs/planning/README.md) includes the [post-response baseline v0.4](docs/planning/current-baseline-v0.4.md), all 32 reconciled A–G responses, remaining dependencies and updated workflow/data/HTTP-SSE design. The original v0.3 meeting pack is preserved. These are design artifacts, not implemented functionality or final scientific/privacy approval.
+Start with the [documentation index](docs/README.md), [current baseline](docs/planning/current-baseline-v0.4.md), [90 decisions with rationale](docs/planning/decision-register-2026-12-08.md), [BRD/PRD](docs/requirements/brd-v0.4.md) and [architecture specifications](docs/architecture/README.md). The [8 December meeting package](docs/planning/meetings/2026-12-08/README.md) includes 106 questions/291 options plus a reconciliation overlay for earlier AM responses. Approved design, individual attribution, proposals and research holds remain distinct. These documents do not claim implemented functionality or passed scientific/privacy/security review.
 
 ## Team workflow
 

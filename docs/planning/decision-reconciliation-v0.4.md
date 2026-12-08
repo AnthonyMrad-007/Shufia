@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Later session/runtime/security and identity-email approvals are consolidated separately; earlier AM rows remain historical source attribution. See [current specification](source-reconciliation-2026-12-08.md). The original text below is retained for traceability, not new approval.
+
 # Shufia decision reconciliation v0.4
 
 Version v0.4 | Updated 5 December 2026 | NK, AM and CS

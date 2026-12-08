@@ -1,45 +1,31 @@
-# Shufia current design baseline v0.4
+# Current consolidated baseline
 
-Version v0.4 | Updated 6 December 2026 | NK, AM and CS
+Version v0.4 | Consolidated 8 December 2026 | Asia/Beirut | Design baseline; implementation pending
 
-Read [reconciliation](decision-reconciliation-v0.4.md) for all 32 dispositions and residual R01–R10. This is a design consolidation from AM's recorded responses following NK's instruction; source attribution and explicit holds remain intact.
+Read the [decision register](decision-register-2026-12-08.md), [source reconciliation](source-reconciliation-2026-12-08.md), [BRD](../requirements/brd-v0.4.md) and [PRD](../requirements/prd-v0.4.md). These supersede earlier proposed mechanics where explicitly replaced. Historic source snapshots and AM responses remain intact.
 
-## Database decision recorded 6 December 2026
-NK selected one application database for identity, user activity and application runtime, and another database for the catalogue. See [ADR 0003](../adr/0003-database-layout.md). This does not choose two physical servers. Cross-database references/publication need explicit engineering contracts; all selected private guest-import data remains in the application database.
+## Product
+Shufia is a mobile product-information application for packaged food and nonmedical/nonprescription hygiene/cosmetics. Android consumer demonstration and English UI are core. Arabic interface is optional. Barcode lookup and direct-label capture share one scan feature; known barcode lookup does not consume the two-photo queue. Labels may expose ingredients, relevant nutrition, provenance and uncertainty. A general numeric score, personal compatibility, preference prediction and user experience rating are distinct. Formula, scientific evidence depth and score eligibility thresholds remain held for AM/team research.
 
-## Session decision recorded 6 December 2026
-NK selected opaque Shufia tokens and weekly password prompts, with multiple devices and a separate weekly sign-in timer per device/session. See [ADR 0002](../adr/0002-application-sessions.md) and the [session/access specification](../architecture/session-access-spec-v0.4.md). Silent renewal must not postpone the weekly prompt. Google/Apple accounts sign in again through their provider weekly, without an extra Shufia password. Offline captures remain allowed when the weekly prompt is due, under existing queue limits; uploads and authenticated server actions wait for sign-in. See the [lifecycle design](../architecture/session-lifecycle-v0.4.md). Exact provider reauthentication mechanics, remaining expiry behavior and other lifecycle values remain open; staff 2FA and guest access remain independent.
+Two products per photo; two pending photos per device; 24-hour local unaccepted-photo TTL. Wi-Fi automatic upload by default, cellular off unless selected. One accepted photo has one parent operation and up to two independent items. Acceptance, not completion, transfers durable responsibility. Initial plus three transient retries per product. Immediate successful partial results remain usable. Private corrected/provisional inputs never silently replace shared reviewed facts.
 
-## Product and platform
-Android Shufia and distinct Shufia Admin packages; Flutter/Dart, Express/Node.js with TypeScript (ADR 0001 accepted by NK on 6 December), PostgreSQL, modular API/background workers and PostgreSQL durable jobs. Separate Redis cache/limiter instances remain the intended design. Preserve AM's apps/mobile, apps/api, services/catalogue-worker, packages/contracts, database and infra paths.
-Lebanon first, conditional 18+ launch direction; English UI. Packaged food/non-medical personal care; supplements/medicines excluded. English/Arabic/French OCR are tested capability targets, not delivered functionality. Other markets and borderline categories await review.
+Explicit answered/none/unanswered onboarding; proof-bound pseudonymous guest synchronization and optional atomic import into new/existing consumer account. Allergy conflicts block normal access until explicit declare/remove/unanswered resolution. Dated repeated purchases have no store/price fields. Purchase, use and review are separate, so gifts/samples can be rated. Registered optional category ratings, one current review plus revisions; public visibility/moderation still require decisions.
 
-## Core flows
-1. Barcode lookup is ordinary request/response with sourced catalogue candidates/results; it does not upload a photo, run OCR or consume pending-photo queue slots.
-2. Unknown/incomplete/different labels use explicit photo/product-region associations, permitted automatic upload, OCR, uncertain-essential-text confirmation and provisional assessment.
-3. Two pending photos, at most two products/photo, 24-hour pending retention; free slot on confirmed server acceptance. Accepted work has a separate lifecycle. Mobile data remains off by default.
-4. Show successful partial results immediately, hide failed cards and provide a brief failure/retry notice. One initial product attempt plus three transient retries; timing/manual retry values remain open.
-5. Guest synchronized browse/scan/preferences/history/purchases/recommendations; registered-only rating/review submission and chatbot. Same explicit unknown/none/declared onboarding.
-6. Optional guest import previews, resolves conflicts, and commits atomically/idempotently. Add distinct allergies; never let unanswered silently clear one. Gate normal access after detected conflict until explicit resolution. Retire imported guest credentials after success.
-7. Two same-purpose comparison slots persist until cleared/replaced, isolated to the principal/session. Unknown group permits facts without a winner.
-8. Dated historical assessment stays identifiable; on reopening, flag profile/formulation/evidence changes and offer current reassessment. This is bounded by final privacy retention.
-9. Separate scanned/bought/tried/review activity; purchases have editable local-calendar dates and no stores/prices. Review input points to formulation/input version; one current per user/product plus revisions, with merge collisions resolved explicitly.
-10. Ask Shufia starts a registered read-only cited interaction with selected product/comparison references. Relevant authorized profile/scans/ratings/purchases are contextual inputs. Extra context/quota accounting still needs R06.
-11. Staff invitations and independent capabilities; 2FA and recovery codes; a different authorized reviewer publishes changes. No bootstrap staff identity is invented.
+Two same-functional-group comparison slots; pinned historical results and explicit reassessment. Search by name/brand/category. Registered read-only Ask Shufia includes contextual product/comparison actions and automatically uses authorized relevant profile/scans/purchases/ratings; extra attachment/context boundaries remain explicit. Actual trained ML and grounded/cited assistant evaluation are proposal commitments.
 
-## Assessment semantics
-General assessment, nutrition and personal compatibility remain separate. Withhold numerical scoring if inputs are insufficient or method is unapproved; do not manufacture a number. Use answered declarations with visible unchecked areas; no answered relevant declarations means compatibility unknown. Restriction conflicts cannot be overridden by ranking. Uncertain compatibility cannot support a personal-suitability winner.
-Private corrected inputs remain versioned/private/provisional and do not overwrite shared reviewed facts. A1 numerical method and evidence validation remain R01.
+## Accepted architecture
+TypeScript Express/Node; PostgreSQL AppDB for identity/private activity/runtime and CatalogueDB for shared knowledge; Kysely/pg and separate KyselyMigrator histories. Seven domain contexts and four code layers, explicit repositories/UnitOfWork. Redis cache and limiter instances are separate. RabbitMQ delivers five workload families, including identity-email.jobs; AppDB remains authoritative. Local outboxes/inboxes, idempotency, fenced attempts and first-commit cancellation/publication protect logical effects under at-least-once delivery.
 
-## Delivery and notifications
-HTTP/SSE is the recorded progress direction, with durable jobs authoritative. Reconnection resumes observation, not duplicate work; interrupted assistant text is visibly incomplete. Exact event/replay/authentication and cancellation semantics below are engineering proposals.
-Separate master/photo/purchase/engagement controls. Pending-photo reminders 18:00/21:00 local; one grouped next-day 18:00 purchase follow-up with answer/dismissal suppression. Generic lock-screen previews. Engagement extension uses its own optional category/caps and suppressions; no campaign is enabled.
+Durable 202 acceptance and separate result observation; owner-scoped foreground SSE with serialized counters, opaque bound cursors, replay and checkpoint/snapshot bootstrap. Bounded read-only QUERY, strict JSON Schema 2020-12/Ajv, OpenAPI/AsyncAPI and RFC 9457-style problems. Actual tool compatibility and exact versions are unverified.
 
-## Data and evaluation
-Use synthetic profiles while real-data processing review remains incomplete. No private user profiles go to catalogue lookup providers. Hybrid AI direction does not approve external transfer of personal context. Catalogue recovery/ingestion is separate; collection remains paused without separate authorization.
-Structured ratings first; public free-text/reputation and public structured visibility remain undecided. Evaluate barcode/local coverage, OCR by language, ranking versus baseline and citation/abstention quality. Numerical targets and spending depend on measurements; no paid commitment made.
-Final submission remains 16 April 2027. No claim is made about what occurred at the past 4 December progress update.
+Opaque credentials: 1-hour registered access and 30-day consumer refresh inactivity; weekly per-device fresh verification deferred through ongoing use. Provider accounts reverify through provider, without a mandatory Shufia password. Fresh purpose-specific sensitive grants last at most five minutes. Staff has a distinct realm/package, password plus passkey, 15-minute inactivity/eight-hour absolute sessions, invitation/bootstrap controls, independent review and simpler bounded recovery.
 
-## Next artifacts and limits
-[Workflow states](workflow-states-v0.4.md), [logical data design](database-logical-design-v0.4.md), [HTTP/SSE contract design](http-sse-design-v0.4.md), [contract fragment notes](../../packages/contracts/README.md).
-No SQL migrations or implementation management/hours plan is created in this design pass.
+Server append-only security journal records covered invalidations outside PostgreSQL restore; chained records need trusted checkpoints and reconciliation. Restoration advances recovery generation before protected access and reconciles jobs/accounting. Pino/prom-client/Prometheus observability is conditional on version/security/capacity review. No actual application, migrations, infrastructure rollout or runtime tests are created by this documentation.
+
+## Attribution and holds
+AM A–G responses include guest recommendations, restart-persistent comparison selection, explicit additional photo associations, local-today purchase defaults, queue-level 18:00/21:00 photo reminders and grouped next-day 18:00 purchase follow-up. The optional engagement extension is accepted by AM only. Those are not silently erased by the newer meeting workbook or promoted to an invented CS approval. The [meeting reconciliation](meetings/2026-12-08/reconciliation.md) identifies where the workbook offers options that overlap those responses.
+
+Initial Lebanon-first/conditional 18+ and English/Arabic/French label-reading targets are AM-attributed directions pending research; do not replace them with a claim of region-wide legal eligibility or verified multilingual OCR. Latest explicit deferrals keep AM-dependent provider/data/model decisions open. Flutter implementation and scientific evidence depth stay team TBD. Retention, deletion/export, external AI transfers, public review policy and real-user training/opt-out evaluation remain held. No required spend beyond domain/server is assumed.
+
+## Delivery status
+Final submission date remains 16 April 2027 as recorded in the proposal/design history; past October 24 proposal and December 4 progress milestones are not claimed completed here. This pass adds no hours/deadline plan. The present request authorizes documentation push; merging and deployment are separate actions. [Meeting package](meetings/2026-12-08/README.md) contains all 106 questions/291 options and preserves recommendations as proposals.

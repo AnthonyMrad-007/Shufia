@@ -1,56 +1,59 @@
-# Shufia identity session and access specification
+# Identity, staff assurance and sensitive access
 
-Version v0.4 | Architecture refinement dated 6 December 2026
-Status: NK accepted opaque tokens and weekly password prompts in ADR 0002 on 6 December 2026. Remaining lifecycle/reauthentication mechanics are proposed; other lifetimes, recovery and staff bootstrap remain R04/R07. No credential implementation is added.
+Version v0.4 | Consolidated 8 December 2026 | Asia/Beirut | Design baseline; implementation pending
 
-Application identities/session records belong in the accepted application database, not the catalogue database. Opaque token representation is accepted in ADR 0002.
+## Authority model
+AppDB is authoritative for identities, typed subjects, credential/security revisions, session families, grants and access gates. An opaque token identifies a credential reference; current account status, realm, session, recovery generation, setup gate, resource ownership and staff permission determine authority. Redis does not independently grant identity access.
 
-## Identity separation
-Model guest, registered consumer and staff as separate security contexts. The same email can exist in consumer/staff contexts without sharing sessions or privileges. A guest credential authorizes that guest's permitted records; a guest identifier alone authorizes nothing.
-Google/Apple proof is verified in the authentication flow to establish/link a consumer identity. It is not blindly accepted as a Shufia staff session. Use maintained protocol libraries and validate provider-specific claims/proof; exact SDKs/redirect/PKCE details require the authentication contract pass.
-Consumer linking requires proof of ownership; matching email strings do not automatically join accounts. Guest migration verifies both guest and consumer ownership and creates fresh authorized context after its committed transition.
+Registered, guest, staff and restricted workflow credentials are purpose/realm separated. The same email may appear in staff and consumer accounts with no role inheritance or automatic linking. Provider issuer/subject binding is distinct from email equality. No client-supplied subject, role, recovery generation or owner ID is trusted.
 
-## Server principal context
-Proposed internal fields: principal_ref, realm, session_ref, assurance, capability references, policy revision and account/gate status. Derive these server-side. Do not accept them from normal request payloads.
-Application data models receive the authorized context and typed resource references. No controller can turn an arbitrary resource ID into an unrestricted private lookup.
+## Secret representation
+Generate session/workflow secrets from 32 CSPRNG bytes and encode base64url. Store purpose/realm-separated HMAC-SHA-256 verifiers as bytea with key version; store lookup metadata without reusable raw values. Keep key material outside the databases under the configured keyring. No raw token, password, recovery code, provider proof, email-link proof, chat prompt or private label appears in logs, outbox envelopes or idempotency receipts.
 
-## Accepted session representation
-Use opaque app tokens whose verifiers/session state are checked server-side. Keep tokens meaningless and free of email, allergies or role claims. The token value is a credential; logs and query strings must not carry it.
-JWT access tokens were considered but not selected for Shufia-issued sessions. Strong current-state checks apply to critical operations and streams; the chosen opaque format does not remove authorization requirements.
-Do not treat Google/Apple provider tokens, Shufia session credentials, guest credentials and staff 2FA challenges as interchangeable. No Shufia JWT signing scheme is needed for this choice. Access/refresh token lifetimes remain open; the weekly prompt interval is separate.
+Passwords use Argon2id via argon2, unique salts and encoded algorithm parameters. The accepted starting floor is 19 MiB, two iterations, one lane; benchmark actual hardware before choosing stronger operational parameters. Verify expensive hashes outside a long database transaction, then lock/revalidate the credential revision before committing authentication/security effects. Rehash only under the current reviewed policy. Accept 15–128 Unicode code points after NFC, with no silent truncation, trim/case fold or arbitrary composition. Weekly proof is not a password-change rule. Local known-bad-password source/rights remain TBD.
 
-## Proposed assurance and command boundaries
-| Context | Permitted class | Required checks |
-| --- | --- | --- |
-| Guest | Approved browse/scan/profile/history/purchase/recommendation functions | Protected guest session, ownership, gate state and configured abuse policy |
-| Consumer | Approved consumer functions plus rating/review submission and assistant | Verified registered session, ownership, feature/policy/admission checks |
-| Staff primary-factor challenge | Complete staff authentication only | No staff business capabilities before required second factor |
-| Staff with required 2FA | Specifically granted catalogue/evidence/analytics/access-admin commands | Current independent staff session, capability, target revision and publication rules |
-| Sensitive identity/administrative command | Linking, credential changes, access grants and similar high-impact actions | Proposed recent step-up and explicit target validation; exact ceremony remains open |
+Generic unauthenticated responses and bounded dummy-hash paths reduce enumeration without claiming perfectly identical timing. Rate-limit requests and expensive work. Do not auto-retry invalid passwords or let outsiders permanently lock accounts. Required limiter/authority unavailable means 503, not an unbounded attempt allowance.
 
-Staff publication requires a different authorized reviewer from the editor. Record editor/reviewer references and reject self-approval/stale reviewed revisions. This does not grant analytics users raw customer history or make an analytics role a staff-administrator role.
+## Consumer sensitive ceremony
+Sensitive device/session/passkey/credential management requires fresh password, server-verified passkey, or eligible fresh Google/Apple proof. A normal valid access token is insufficient. A purpose-specific grant is bound to actor, realm, purpose, relevant target/security revision and recovery generation, and lasts no more than five minutes. Relock on leaving/backgrounding that feature; server expiry remains authoritative. A device-local biometric unlock does not establish a fresh server proof unless it drives an actually verified passkey ceremony.
 
-## Weekly password prompt
-NK requires a weekly password prompt. Track the last qualifying full authentication server-side and do not reset it on silent token renewal. The interval is seven days, independently tracked per device/session as accepted by NK. Another device's authentication must not extend it. Exact enforcement mechanics are specified as proposals in the [session lifecycle](session-lifecycle-v0.4.md).
-Local-password accounts use their Shufia password. NK selected weekly sign-in through Google/Apple for provider accounts, without requiring a separate Shufia password. Never request a provider password inside Shufia; exact provider reauthentication/freshness capabilities must still be verified.
-Guests have no password and must not be forced to register by implication. Staff sessions remain independently subject to 2FA and any stricter approved policy.
-NK allows offline captures when weekly sign-in is due, under the existing two-photo, two-products-per-photo and 24-hour limits; uploads and authenticated server actions wait for sign-in. Proposed prompt timing: foreground entry or an attempted authenticated action. Remaining offline browsing, gate exceptions and in-flight stream mechanics are proposed in the lifecycle design. Network errors alone must not be treated as failed credentials or erase the local queue.
+Queued sensitive commands validate the grant at durable acceptance and retain only the authorization decision/binding, not the raw proof. Grant/token expiry while queued does not alone cancel accepted work. Execution rechecks current subject status, security revision, permission, target, cancellation and recovery generation. A new or changed sensitive command needs its own valid acceptance checks. This preserves both durable semantics and current revocation authority.
 
-## Renewal, revocation and client handling
-Proposed: authoritative session revocation, rotation at authentication/assurance transitions, separate per-device session records and logout revocation. Persistent login does not mean accepting a revoked credential.
-The lifecycle proposes rotated refresh credentials, atomic rotation/replay detection and client single-flight renewal; its conservative response-loss behavior still requires review before implementation. Do not solve retry ambiguity by logging or storing raw reusable tokens in plaintext. Exact rotation/idempotency/recovery and expiry values stay open.
-Mobile credential storage must use reviewed platform-backed secure storage. Separate app packages keep separate credential stores and do not exchange tokens through ordinary shared files.
-On logout/account switch: clear prior-user private presentation state, detach streams and notification targets, and select only the new principal's data. Persistent comparisons and queues cannot cross principals accidentally.
+## Staff lifecycle
+| Situation | Required behavior |
+| --- | --- |
+| Normal staff sign-in | Password plus separately enrolled staff passkey, not consumer/provider assurance |
+| Session bounds | 15-minute inactivity and eight-hour absolute maximum; current server time |
+| Return/background resume | Fresh staff passkey while the session remains otherwise valid |
+| Passive traffic | SSE, polling, refresh and heartbeat do not reset staff activity |
+| Sensitive administration | Fresh password and passkey according to the purpose; ordinary token alone is insufficient |
+| Contributor | Submit versioned content changes within assigned permission |
+| Reviewer | Independently approve exact revision; no self-approval |
+| Administrator | Manage staff under invariant checks; does not automatically inherit content/scientific approval |
+| Analytics | Separate aggregate permission assignment still needs team decision; no private-history browsing by default |
+| Role/suspension/security change | Revoke affected sessions/grants and require current execution authorization |
 
-## Conflict gate and long-lived access
-An unresolved allergy conflict gates normal app use until explicit resolution. Keep only a documented minimum set of resolution/help/legal/sign-out routes available. Unanswered can resolve the prompt while retaining unknown declaration status.
-SSE reconnection and replay must reauthorize the current session and operation; a cursor grants no access. Active streams must honor expiry/revocation/gate transitions according to the final policy. Socket lifetime is not session lifetime.
-During import or credential/session transitions, re-evaluate job publication and private retrieval. Do not rely on stale role bits captured at job submission.
+Initial provisioning uses a restricted operator-console first-admin procedure, followed by invitations. Never expose public bootstrap, default credentials or an invented initial administrator. Under concurrency, changes cannot remove the last activated administrator. Serialize the relevant administrative invariant in the transaction rather than checking it in a prior unprotected read.
 
-## Security verification needed later
-Cross-realm/session substitution; guessed guest ID; owner/child reference mismatch; provider-token substitution; staff access before 2FA; self-publication; replayed linking/import; concurrent renewal; stale privilege after revocation; private state after account switch; stream access after revocation.
-These are planned checks. No deployed auth, 2FA, secure storage or penetration testing is claimed.
+## Staff recovery, deliberately simple
+An unused recovery code with password substitutes for the missing passkey step. Codes have 128 random bits, grouped Base32 representation, account/set/purpose-separated HMAC verifiers and atomic single-use consumption. Replacing a set invalidates all old codes. Count, attempt budgets and challenge expiry remain explicit unmeasured settings.
 
-## References
-OWASP session management: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-This informs meaningless session identifiers and renewal at privilege transitions; the opaque representation and weekly prompts are accepted in ADR 0002; the remaining lifecycle details and policy values are still proposals.
+When codes are unavailable, one other Administrator may approve a restricted role-preserving recovery through an established channel after fresh password/passkey assurance. The requester completes the restricted ceremony and enrolls a replacement factor; no normal staff browsing until required assurance is restored. Do not require an unnecessary multiple-admin quorum that the user rejected. If no administrator is available, a restricted operator-console procedure may recover an existing enabled administrator only. No public recovery can create an admin, promote a contributor or reactivate a suspended account.
+
+## Consumer reset and credential management
+Reset requests return generic safe outcomes and do not revoke or lock an account. Successful proof redemption changes the password, consumes sibling reset proofs, increments relevant credential/security revisions, revokes consumer sessions and requires normal sign-in; it is not automatic login. Provider-only consumers recover with their provider. Matching email is never permission to create a local credential or link identities.
+
+Link additional consumer routes only with proof of both sides. Remove credentials with fresh purpose-bound proof, protect the last usable route and revoke sessions whose authority depends on the removed route as specified. Detailed provider freshness/link/unlink screens and libraries are meeting/integration work.
+
+## Gates and safe outcomes
+| Condition | Outcome intent |
+| --- | --- |
+| Invalid/expired/revoked normal authority | 401 stable safe code; coordinated refresh only for an eligible recognized expiry |
+| Valid identity but setup/allergy conflict unresolved | 403 with safe resolution state; no refresh loop |
+| Foreign owner or wrong parent/child pairing | 404 where needed to conceal existence; never return private content |
+| Valid identity but missing staff permission/fresh grant | 403; current purpose determines ceremony |
+| Stale expected revision or incompatible idempotency reuse | 409 |
+| Known exceeded limit | 429 with safe retry guidance |
+| Required authority/limiter/journal durability unknown | 503 for the affected operation; not “wrong password” |
+
+See [session timing](session-lifecycle-v0.4.md), [identity email](identity-email-v0.4.md), [journal](../security/security-journal-v0.4.md) and [planned checks](verification-matrix-v0.4.md). These controls are not implemented authentication tests. References: [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [NIST 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), [OWASP forgot password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html). Project timer/length rules remain project decisions, not blanket standards-compliance claims.

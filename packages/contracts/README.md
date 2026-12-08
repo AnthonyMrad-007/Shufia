@@ -1,3 +1,5 @@
+> **Current contract boundary — 8 December 2026.** Read [HTTP/events/QUERY/SSE](../../docs/architecture/http-contracts-v0.4.md), [current PRD](../../docs/requirements/prd-v0.4.md) and [data design](../../docs/database/schema-design-v0.4.md). Existing JSON fragments/examples below are preserved synthetic design tests, not a complete API, approved scoring formula, live SQL schema or proof of tool interoperability. Research-dependent fields and exact versions remain held.
+
 # Contracts
 
 Versioned OpenAPI specifications and JSON schemas shared by API, mobile and worker integrations. No full OpenAPI, generated clients or implemented API is supplied yet.

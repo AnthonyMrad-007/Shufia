@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** Current types, ownership, transactions and migration rules supersede earlier candidate mechanics. See [current specification](../database/schema-design-v0.4.md). The original text below is retained for traceability, not new approval.
+
 # Shufia logical persistence design v0.4
 
 Version v0.4 | Updated 5 December 2026 | Design consolidation

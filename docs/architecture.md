@@ -1,3 +1,5 @@
+> **Historical / superseded detail — 8 December 2026.** This is the initial scaffold architecture, not the complete accepted two-database/RabbitMQ/runtime design. See [current specification](architecture/README.md). The original text below is retained for traceability, not new approval.
+
 # Architecture
 
 Flutter calls the Express API. The API owns authorization and application access. PostgreSQL is the persistent authority. Redis holds disposable cache and rate-limit state. A separate catalogue worker performs approved background collection and imports.
